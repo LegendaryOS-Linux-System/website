@@ -1,6 +1,6 @@
 name: Build and deploy LegendaryOS website (HackerScript)
 
-# Strona jest napisana w HackerScript (`use <mode:website>`, src/*.hcs).
+# Strona jest napisana w HackerScript (`use <mode:website>`, cmd/*.hcs).
 # Budowanie:
 #   1. pobieramy binarke `bit`      (menedzer pakietow / runner komend z Bit.hk),
 #   2. pobieramy binarke `hackerc`  (kompilator HackerScript),
@@ -8,7 +8,7 @@ name: Build and deploy LegendaryOS website (HackerScript)
 #
 # UWAGA o `hackerc`: scripts/get-hackerc.sh probuje HACKERC_URL, ale sprawdza,
 # czy binarka naprawde umie `use <mode:website>` i bloki `style { }`. Release
-# v0.4 tego nie umie, a v0.5 pod tym adresem na razie nie istnieje (404) - wtedy
+# v0.4 tego nie umie, a gdy wydania pod HACKERC_URL (v0.6) nie ma (404) albo nie umie website - wtedy
 # kompilator jest budowany ze zrodel HackerScript (stage0 v0.4 -> cargo); zrodla
 # musza zawierac obsluge `style { }`. Gdy wydanie z ta funkcja sie pojawi,
 # workflow zacznie z niego korzystac bez zadnych zmian.
@@ -28,8 +28,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BIT_URL: https://github.com/HackerOS-Linux-System/bit/releases/download/v0.2/bit
-  HACKERC_URL: https://github.com/HackerOS-Linux-System/HackerScript/releases/download/v0.5/hackerc
+  BIT_URL: https://github.com/HackerOS-Linux-System/bit/releases/download/v0.3/bit
+  HACKERC_URL: https://github.com/HackerOS-Linux-System/HackerScript/releases/download/v0.6/hackerc
 
 jobs:
   build:
