@@ -8,10 +8,10 @@ jak w poprzedniej wersji (HTML + CSS + TypeScript).
 
 | Plik | Rola |
 |---|---|
-| `src/main.hcs` | strona główna: cała struktura DOM, kliknięcia kart pobierania, animacja `reveal`, meta/favicon |
-| `src/changelog.hcs` | podstrona `/changelog/` |
-| `src/styles.hcs` | cały arkusz stylów jako stringi HackerScript (`page_css`) |
-| `src/ui.hcs` | wspólne pomocniki (`mk`, `lnk`, `brand`, `head_meta`, …) nad mostkiem DOM |
+| `cmd/main.hcs` | strona główna (7 edycji: Plasma, Xfce, GNOME, COSMIC, Blue, Server, Phones; sekcja „Pod maską” o zenitd/lpm): struktura DOM, kliknięcia kart pobierania, animacja `reveal`, meta/favicon |
+| `cmd/changelog.hcs` | podstrona `/changelog/` |
+| `cmd/styles.hcs` | cały arkusz stylów jako stringi HackerScript (`page_css`) |
+| `cmd/ui.hcs` | wspólne pomocniki (`mk`, `lnk`, `brand`, `head_meta`, …) nad mostkiem DOM |
 | `scripts/build-site.sh` | buduje obie strony do `dist/` |
 | `scripts/get-hackerc.sh` | dostarcza kompilator `hackerc` obsługujący `mode:website` |
 | `Bit.hk` | manifest projektu; komenda `bit site` |
@@ -28,8 +28,8 @@ python3 -m http.server -d dist                    # podgląd
 
 ## CI
 
-`.github/workflows/build.yml` pobiera `bit` (v0.2) i `hackerc` (v0.5), buduje stronę komendą
-`bit site` i publikuje `dist/` na GitHub Pages. Jeśli wydanie `hackerc` v0.5 nie istnieje albo nie
+`.github/workflows/build.yml` pobiera `bit` (v0.3) i `hackerc` (v0.6), buduje stronę komendą
+`bit site` i publikuje `dist/` na GitHub Pages. Jeśli wydanie `hackerc` v0.6 nie istnieje albo nie
 obsługuje `mode:website`, kompilator jest budowany ze źródeł HackerScript.
 
 ## Uwagi techniczne
