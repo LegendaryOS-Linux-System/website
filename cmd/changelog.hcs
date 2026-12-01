@@ -6,6 +6,19 @@ include <styles>
 !! Podstrona /changelog/ - osobne wejscie, bo tryb website generuje jedna
 !! strone (index.html + app.js) na jeden plik wejsciowy.
 
+!! Wpis wydania: zwraca liste <ul>, do ktorej dokladamy punkty przez `entry`.
+fun release(page, title: Str, tag: Str) [
+    let box = at(mk(page, "article", "edition-card reveal visible", ""), "style", "min-height: 0; margin-top: 18px; padding-bottom: 28px")
+    mk(box, "p", "card-tag", tag)
+    mk(box, "h3", "", title)
+    let ul = at(mk(box, "ul", "", ""), "style", "display: block")
+    end ul
+]
+
+fun entry(ul, text: Str) [
+    mk(ul, "li", "", text)
+]
+
 fun main() [
     page_title("Changelog — LegendaryOS")
     head_link("icon", LOGO, "image/png")
@@ -13,8 +26,24 @@ fun main() [
 
     let page = at(mk(root, "main", "section-shell", ""), "style", "min-height: 80vh; padding-top: 12rem")
     mk(page, "p", "eyebrow", "LEGENDARYOS / CHANGELOG")
-    heading2(page, "h1", "", "Historia", "nadchodzi.")
-    mk(page, "p", "hero-text", "To miejsce będzie zawierać informacje o nowych wydaniach LegendaryOS, poprawkach i zmianach w ekosystemie.")
+    heading2(page, "h1", "", "Historia", "zmian.")
+    mk(page, "p", "hero-text", "Najważniejsze zmiany w LegendaryOS i jego ekosystemie. Obrazy ISO/OCI są jeszcze w przygotowaniu — tu zobaczysz, kiedy się pojawią.")
+
+    let r1 = release(page, "LegendaryOS 0.3.0", "NOWA EDYCJA")
+    entry(r1, "Nowa edycja Phones: aarch64, Blue Environment, tylko OCI (wczesny szkic; Halium/GSI w planach).")
+    entry(r1, "Siedem edycji: Plasma (domyślna), Xfce, GNOME, COSMIC, Blue, Server i Phones.")
+    entry(r1, "Jednostki telefonu dla zenitd: seatd, upower, ModemManager, iio-sensor-proxy, mostek sprzętowy.")
+    entry(r1, "Nowa dokumentacja: docs/PLAN.md i docs/PHONES.md; workflow buduje phones przez qemu-user-static.")
+
+    let r2 = release(page, "legendaryos-builder 0.4.0", "BUILDER")
+    entry(r2, "Edycja może ustawić własną architekturę (arch) i formaty (formats) w edition.hk.")
+    entry(r2, "Nazwa obrazu zawiera architekturę efektywną; obraz OCI dostaje właściwą etykietę amd64/arm64.")
+    entry(r2, "Naprawiony szablon projektu: legendaryos-builder new znowu znajduje templates/distro.")
+
+    let r3 = release(page, "Wersja 0.2.0", "ZENITD + FEDORA 43")
+    entry(r3, "Edycje desktopowe i Server na Fedorze 43 z initem zenitd zamiast systemd.")
+    entry(r3, "Niezmienny układ /system, /packages, /tools oraz zapisywalne /state i /home.")
+    entry(r3, "Menedżer pakietów lpm (w systemie) i lepm (przy budowie) zamiast dnf.")
 
     let back = mk(page, "p", "", "")
     lnk(back, "button primary", "../", "← Wróć na stronę główną")
