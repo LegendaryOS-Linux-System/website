@@ -26,6 +26,7 @@ fun build_header(root) [
 
     let nav = at(mk(header, "nav", "", ""), "aria-label", "Główna nawigacja")
     lnk(nav, "", "#editions", "Edycje")
+    lnk(nav, "", "#system", "System")
     lnk(nav, "", "#runtime", "Hacker Lang++")
     lnk(nav, "", "#download", "Pobierz")
     lnk(nav, "", "changelog/", "Changelog")
@@ -49,16 +50,16 @@ fun build_hero(page) [
     mk(eyebrow, "span", "pulse", "")
     tn(eyebrow, " NOWA LEGENDA W BUDOWIE")
     heading2(copy, "h1", "", "Twój system.", "Twoja legenda.")
-    mk(copy, "p", "hero-text", "LegendaryOS to przyjazny Linux inspirowany ekosystemem HackerOS — dla ludzi, którzy wolą tworzyć, grać i odkrywać niż dopasowywać się do systemu.")
+    mk(copy, "p", "hero-text", "LegendaryOS to Linux na Fedorze 43 z własnym initem zenitd i niezmiennym układem systemu — inspirowany ekosystemem HackerOS, dla ludzi, którzy wolą tworzyć, grać i odkrywać niż dopasowywać się do systemu.")
 
     let actions = mk(copy, "div", "hero-actions", "")
     with_arrow(actions, "button primary", "#download", "Zobacz wydania", "↓")
     with_arrow(actions, "button quiet", "#editions", "Poznaj LegendaryOS", "→")
 
     let stats = mk(copy, "dl", "hero-stats", "")
-    hero_stat(stats, "3", "główne edycje")
-    hero_stat(stats, "4", "języki ekosystemu")
-    hero_stat(stats, "∞", "możliwości")
+    hero_stat(stats, "7", "edycji")
+    hero_stat(stats, "2", "architektury")
+    hero_stat(stats, "0", "systemd w obrazie")
 
     let art = at(mk(hero, "div", "hero-art reveal", ""), "aria-label", "Logo LegendaryOS")
     mk(art, "div", "orbit orbit-one", "")
@@ -75,7 +76,7 @@ fun build_hero(page) [
 fun build_ticker(page) [
     let ticker = at(mk(page, "section", "ticker", ""), "aria-label", "Cechy LegendaryOS")
     let strip = mk(ticker, "div", "", "")
-    let items = ["BLUE ENVIRONMENT", "OPEN ECOSYSTEM", "ARM64 READY", "FEDORA POWERED", "BLUE ENVIRONMENT", "OPEN ECOSYSTEM"]
+    let items = ["BLUE ENVIRONMENT", "ZENITD INIT", "IMMUTABLE ROOT", "FEDORA 43", "ARM64 PHONES", "NO SYSTEMD", "BLUE ENVIRONMENT", "ZENITD INIT"]
     let first = true
     for item in items [
         if first [
@@ -110,13 +111,17 @@ fun build_editions(page) [
 
     let head = mk(sec, "div", "section-heading reveal", "")
     mk(head, "p", "eyebrow", "01 / EDYCJE")
-    heading2(head, "h2", "", "Jeden duch.", "Trzy ścieżki.")
-    mk(head, "p", "", "Wybierz system, który pasuje do Twojego sprzętu i sposobu pracy.")
+    heading2(head, "h2", "", "Jeden duch.", "Siedem ścieżek.")
+    mk(head, "p", "", "Od KDE Plasmy, przez Xfce, GNOME i COSMIC, po Blue Environment, serwer i telefon — wybierz system, który pasuje do Twojego sprzętu i sposobu pracy.")
 
     let grid = mk(sec, "div", "edition-grid", "")
-    build_edition(grid, Edition("phones", "01", "phone-shape", "ARM64 / MOBILE", "Phones", "LegendaryOS na telefony i urządzenia ARM64. Natywne doświadczenie z Blue Environment — lekkie, wizualne, Twoje.", ["ARM64", "Blue Environment", "Warianty mobilne"]))
-    build_edition(grid, Edition("classic", "02", "desktop-shape", "DESKTOP / DAILY", "Classic", "Klasyczna edycja LegendaryOS: prosty, dopracowany Linux do codziennej pracy, rozrywki i tworzenia.", ["Blue Environment", "Desktop ready", "Ekosystem LegendaryOS"]))
-    build_edition(grid, Edition("fedora", "03", "cube-shape", "FEDORA / ATOMIC", "Fedora", "LegendaryOS na bazie Fedory — w zwykłej lub atomowej, niezmiennej odsłonie. Nowoczesność bez kompromisów.", ["Fedora base", "Atomic option", "Immutable ready"]))
+    build_edition(grid, Edition("plasma", "01", "desktop-shape", "DESKTOP / DEFAULT", "Plasma", "Domyślna edycja: KDE Plasma 6 na Waylandzie z menedżerem logowania SDDM. Pełny, konfigurowalny pulpit do pracy, gier i tworzenia.", ["Plasma 6", "Wayland", "SDDM", "Instalator GUI"]))
+    build_edition(grid, Edition("xfce", "02", "grid-shape", "DESKTOP / LIGHT", "Xfce", "Lekki, szybki i przewidywalny pulpit Xfce z LightDM — dla starszego sprzętu i tych, którzy cenią spokój.", ["Xfce", "LightDM", "Niskie zużycie RAM", "Instalator GUI"]))
+    build_edition(grid, Edition("gnome", "03", "cube-shape", "DESKTOP / MODERN", "GNOME", "Nowoczesny, minimalistyczny GNOME z GDM. Gesty, skupienie i dopracowane szczegóły.", ["GNOME", "GDM", "Wayland", "Instalator GUI"]))
+    build_edition(grid, Edition("cosmic", "04", "orb-shape", "DESKTOP / RUST", "COSMIC", "Środowisko COSMIC z cosmic-greeter — nowoczesny pulpit napisany w Ruście.", ["COSMIC", "cosmic-greeter", "Rust", "Instalator GUI"]))
+    build_edition(grid, Edition("blue", "05", "blue-shape", "BLUE ENVIRONMENT", "Blue", "Blue Environment znane z HackerOS: Wayland, SDDM i kompozytor labwc. Serce ekosystemu we własnej edycji.", ["Blue Environment", "Wayland", "SDDM", "Instalator GUI"]))
+    build_edition(grid, Edition("server", "06", "rack-shape", "SERWER / BEZ GUI", "Server", "Bez środowiska graficznego: SSH, firewalld, chrony, kontenery Podman i instalator tekstowy (TUI).", ["SSH", "Podman", "firewalld", "Instalator TUI"]))
+    build_edition(grid, Edition("phones", "07", "phone-shape", "ARM64 / MOBILE", "Phones", "LegendaryOS na telefony i urządzenia ARM64 z Blue Environment. Wczesny szkic oparty o Halium i GSI — dopracujemy go w kolejnych wydaniach.", ["aarch64", "Blue Environment", "Halium / GSI", "Szkic"]))
 ]
 
 !! ---------- Blue Environment ----------
@@ -127,14 +132,31 @@ fun build_blue(page) [
 
     let lead = mk(inner, "div", "", "")
     mk(lead, "p", "eyebrow", "BLUE ENVIRONMENT")
-    heading2(lead, "h2", "", "Domyślnie", "wyjątkowy.")
+    heading2(lead, "h2", "", "Serce", "LegendaryOS.")
 
-    mk(inner, "p", "", "Blue Environment jest sercem LegendaryOS. Zamiast traktować je jak osobną edycję, stawiamy je w centrum każdego normalnego wydania — bo dobry interfejs nie powinien być dodatkiem.")
+    mk(inner, "p", "", "Blue Environment jest sercem LegendaryOS. Ma własną edycję Blue na komputery, a jego wersja dotykowa napędza edycję Phones — bo dobry interfejs nie powinien być dodatkiem.")
 
     let pills = mk(inner, "div", "blue-pills", "")
     mk(pills, "span", "", "cosmic UI")
     mk(pills, "span", "", "pixel spirit")
     mk(pills, "span", "", "made for flow")
+]
+
+!! ---------- Pod maską: zenitd, niezmienny układ, lpm ----------
+
+fun build_system(page) [
+    let sec = mk(page, "section", "ecosystem section-shell", "")
+    dom_attr(sec, "id", "system")
+
+    let head = mk(sec, "div", "section-heading reveal", "")
+    mk(head, "p", "eyebrow", "02 / POD MASKĄ")
+    heading2(head, "h2", "", "Bez systemd.", "Z niezmiennym rdzeniem.")
+
+    let list = mk(sec, "div", "language-list reveal", "")
+    language(list, "01", "zenitd", "init (PID 1) i menedżer usług w Z#; czyta jednostki w formacie systemd")
+    language(list, "02", "/system", "niezmienny układ: /system, /packages i /tools tylko do odczytu; /state i /home zapisywalne")
+    language(list, "03", "lpm", "własny menedżer pakietów zamiast dnf (RPM Fedory, satsolv); lepm składa obraz przy budowie")
+    language(list, "04", "/tools", "jeden obraz squashfs z narzędziami: bit, hackerc, H#, hlpp, legendary i inne")
 ]
 
 !! ---------- Runtime: Hacker Lang++ ----------
@@ -191,7 +213,7 @@ fun build_runtime(page) [
     mk(code, "span", "comment", "// build legendary things.")
 
     let copy = mk(sec, "div", "runtime-copy reveal", "")
-    mk(copy, "p", "eyebrow", "02 / RUNTIME")
+    mk(copy, "p", "eyebrow", "03 / RUNTIME")
     let h2 = mk(copy, "h2", "", "")
     tn(h2, "Hacker Lang")
     mk(h2, "span", "", "++")
@@ -222,35 +244,57 @@ fun build_ecosystem(page) [
     let sec = mk(page, "section", "ecosystem section-shell", "")
 
     let head = mk(sec, "div", "section-heading reveal", "")
-    mk(head, "p", "eyebrow", "03 / EKOSYSTEM")
+    mk(head, "p", "eyebrow", "04 / EKOSYSTEM")
     heading2(head, "h2", "", "Tworzone w języku", "otwartych możliwości.")
 
     let list = mk(sec, "div", "language-list reveal", "")
-    language(list, "01", "Lua", "lekkość i skrypty")
-    language(list, "02", "Hacker Lang", "rdzeń doświadczenia")
-    language(list, "03", "H#", "wydajność i narzędzia")
-    language(list, "04", "HackerScript", "przyszłość platformy")
+    language(list, "01", "Hacker Lang", "rdzeń doświadczenia")
+    language(list, "02", "Hacker Lang++", "runtime LegendaryOS")
+    language(list, "03", "H#", "lpm, lepm i builder obrazów")
+    language(list, "04", "Z#", "zenitd i narzędzie legendary")
+    language(list, "05", "HackerScript", "ta strona i skrypty")
+    language(list, "06", "Lua", "lekkość i skrypty")
 ]
 
 !! ---------- Pobieranie ----------
 
 !! Komunikat statusu po kliknieciu karty edycji.
+fun show_msg(text: Str) [
+    dom_text(dom_get("download-message"), text)
+]
+
 fun show_status(edition: Str) [
-    dom_text(dom_get("download-message"), edition + ": obraz instalacyjny jest jeszcze w przygotowaniu. Śledź changelog, aby poznać datę premiery.")
+    show_msg(edition + ": obraz instalacyjny jest jeszcze w przygotowaniu. Śledź changelog, aby poznać datę premiery.")
 ]
 
 !! Obsluga zdarzen w trybie website dostaje funkcje po nazwie (bez argumentow),
 !! wiec kazda karta ma swoj malutki handler.
+fun on_plasma() [
+    show_status("Plasma")
+]
+
+fun on_xfce() [
+    show_status("Xfce")
+]
+
+fun on_gnome() [
+    show_status("GNOME")
+]
+
+fun on_cosmic() [
+    show_status("COSMIC")
+]
+
+fun on_blue() [
+    show_status("Blue")
+]
+
+fun on_server() [
+    show_status("Server")
+]
+
 fun on_phones() [
-    show_status("Phones")
-]
-
-fun on_classic() [
-    show_status("Classic")
-]
-
-fun on_fedora() [
-    show_status("Fedora")
+    show_msg("Phones: wczesny szkic (aarch64, Blue Environment). Obraz na telefon wymaga Halium/GSI i odblokowanego bootloadera — śledź changelog.")
 ]
 
 fun download_card(grid, cls: Str, edition: Str, n: Str, title: Str, sub: Str) [
@@ -260,12 +304,20 @@ fun download_card(grid, cls: Str, edition: Str, n: Str, title: Str, sub: Str) [
     mk(card, "b", "", title)
     mk(card, "small", "", sub)
     mk(card, "i", "", "WKRÓTCE")
-    if edition == "Phones" [
-        dom_on(card, "click", on_phones)
-    ] elif edition == "Classic" [
-        dom_on(card, "click", on_classic)
+    if edition == "Plasma" [
+        dom_on(card, "click", on_plasma)
+    ] elif edition == "Xfce" [
+        dom_on(card, "click", on_xfce)
+    ] elif edition == "GNOME" [
+        dom_on(card, "click", on_gnome)
+    ] elif edition == "COSMIC" [
+        dom_on(card, "click", on_cosmic)
+    ] elif edition == "Blue" [
+        dom_on(card, "click", on_blue)
+    ] elif edition == "Server" [
+        dom_on(card, "click", on_server)
     ] else [
-        dom_on(card, "click", on_fedora)
+        dom_on(card, "click", on_phones)
     ]
 ]
 
@@ -275,14 +327,18 @@ fun build_download(page) [
     let shell = mk(sec, "div", "section-shell", "")
 
     let head = mk(shell, "div", "download-header reveal", "")
-    mk(head, "p", "eyebrow", "04 / POBIERANIE")
+    mk(head, "p", "eyebrow", "05 / POBIERANIE")
     heading2(head, "h2", "", "Twoja legenda", "zaczyna się tutaj.")
-    mk(head, "p", "", "Obrazy LegendaryOS są obecnie przygotowywane. Wybierz edycję, aby śledzić jej premierę.")
+    mk(head, "p", "", "Obrazy LegendaryOS (ISO i OCI) są obecnie przygotowywane. Wybierz edycję, aby śledzić jej premierę.")
 
     let grid = mk(shell, "div", "download-grid reveal", "")
-    download_card(grid, "download-card", "Phones", "01", "LegendaryOS Phones", "ARM64 · Blue Environment")
-    download_card(grid, "download-card featured", "Classic", "02", "LegendaryOS Classic", "Desktop · Blue Environment")
-    download_card(grid, "download-card", "Fedora", "03", "LegendaryOS Fedora", "Fedora · Atomic option")
+    download_card(grid, "download-card featured", "Plasma", "01", "LegendaryOS Plasma", "x86_64 · KDE Plasma 6 · domyślna")
+    download_card(grid, "download-card", "Xfce", "02", "LegendaryOS Xfce", "x86_64 · Xfce · LightDM")
+    download_card(grid, "download-card", "GNOME", "03", "LegendaryOS GNOME", "x86_64 · GNOME · GDM")
+    download_card(grid, "download-card", "COSMIC", "04", "LegendaryOS COSMIC", "x86_64 · COSMIC")
+    download_card(grid, "download-card", "Blue", "05", "LegendaryOS Blue", "x86_64 · Blue Environment")
+    download_card(grid, "download-card", "Server", "06", "LegendaryOS Server", "x86_64 · bez GUI · TUI")
+    download_card(grid, "download-card", "Phones", "07", "LegendaryOS Phones", "aarch64 · Blue Environment · szkic")
 
     let msg = mk(shell, "p", "download-message", "Wybierz edycję, aby otrzymać status wydania.")
     dom_attr(msg, "id", "download-message")
@@ -296,6 +352,7 @@ fun build_footer(root) [
     brand(footer, "", "")
     mk(footer, "p", "", "Built from curiosity. Made to be legendary.")
     lnk(footer, "", "changelog/", "Changelog ↗")
+    lnk(footer, "", "https://github.com/LegendaryOS-Linux-System", "GitHub ↗")
 ]
 
 !! ---------- Animacja "reveal" (zastepuje IntersectionObserver) ----------
@@ -317,7 +374,7 @@ fun reveal_check() [
 fun main() [
     page_title("LegendaryOS — make your system legendary")
     head_meta("theme-color", "#090311")
-    head_meta("description", "LegendaryOS — system Linux dla codzienności, telefonów i otwartych technologii.")
+    head_meta("description", "LegendaryOS — Linux na Fedorze z initem zenitd i niezmiennym układem: Plasma, Xfce, GNOME, COSMIC, Blue, Server i Phones.")
     head_link("preconnect", "https://raw.githubusercontent.com", "")
     head_link("icon", LOGO, "image/png")
     let root = app_root()
@@ -331,6 +388,7 @@ fun main() [
     build_hero(page)
     build_ticker(page)
     build_editions(page)
+    build_system(page)
     build_blue(page)
     build_runtime(page)
     build_ecosystem(page)
