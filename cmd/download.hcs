@@ -1,0 +1,57 @@
+fun page_download() [
+    begin_page("Pobierz", "Download")
+    let out = route_outlet()
+    let w = sec(out, "")
+    title(w, "Pobieranie", "Download", "Pobierz LegendaryOS", "Get LegendaryOS")
+    let n = note(w, "warn", "Status", "Status")
+    pl(n, "Publiczne wydania jeszcze nie są dostępne. Ta strona pokazuje, co powstanie i jak będzie wyglądać instalacja.")
+    en(n, "Public releases are not available yet. This page shows what is coming and what installation will look like.")
+
+    h(w, "h3", "", tr("Planowane obrazy", "Planned images"))
+    let t = table(w, "Edycja|Branch|Format|Status", "Edition|Branch|Format|Status")
+    rpl(t, "For-Desktops|Classic (KDE / PxDE)|ISO, x86_64|Planowany")
+    rpl(t, "For-Desktops|Blue Environment|ISO, x86_64|Planowany")
+    rpl(t, "For-Servers|—|ISO, x86_64|Planowany")
+    rpl(t, "For-Phones|Classic / Blue Environment|GSI .img, ARM64|Planowany")
+    ren(t, "For-Desktops|Classic (KDE / PxDE)|ISO, x86_64|Planned")
+    ren(t, "For-Desktops|Blue Environment|ISO, x86_64|Planned")
+    ren(t, "For-Servers|—|ISO, x86_64|Planned")
+    ren(t, "For-Phones|Classic / Blue Environment|GSI .img, ARM64|Planned")
+
+    let s = sec(out, "alt")
+    title(s, "Instalacja", "Installation", "Jak to będzie wyglądać", "How it will work")
+    let ol = h(s, "ol", "steps", "")
+    let s1 = h(ol, "li", "", "")
+    tx(s1, "b", "", "Pobierz obraz", "Download the image")
+    let a1 = child(s1, "span", "")
+    pl(a1, "Wybierz edycję i branch, a potem pobierz ISO (komputer) albo obraz GSI (telefon).")
+    en(a1, "Pick an edition and a branch, then download the ISO (computer) or the GSI image (phone).")
+    let s2 = h(ol, "li", "", "")
+    tx(s2, "b", "", "Zapisz nośnik", "Write the media")
+    let a2 = child(s2, "span", "")
+    pl(a2, "Media Writer zapisze ISO na pendrive albo wgra GSI na telefon przez fastboot.")
+    en(a2, "Media Writer writes the ISO to a USB stick or flashes the GSI to a phone over fastboot.")
+    let s3 = h(ol, "li", "", "")
+    tx(s3, "b", "", "Uruchom instalator", "Run the installer")
+    let a3 = child(s3, "span", "")
+    pl(a3, "Instalator zapyta o dysk i konto, a potem zainstaluje system obrazem bootc.")
+    en(a3, "The installer asks for a disk and an account, then installs the system from a bootc image.")
+    let s4 = h(ol, "li", "", "")
+    tx(s4, "b", "", "Restart i pierwszy start", "Reboot and first boot")
+    let a4 = child(s4, "span", "")
+    pl(a4, "Przy pierwszym starcie system stosuje konfigurację ze skryptu Lua i uruchamia PxDE.")
+    en(a4, "On first boot the system applies the configuration from the Lua script and starts PxDE.")
+
+    let b = sec(out, "")
+    title(b, "Dla ciekawych", "For the curious", "Zbuduj własny obraz", "Build your own image")
+    let p = p0(b, "")
+    pl(p, "Builder zbuduje ISO z gotowego obrazu bootc. To prototyp i na razie nie ma opublikowanych obrazów.")
+    en(p, "The Builder creates an ISO from a ready bootc image. It is a prototype and there are no published images yet.")
+    let cmds: List<Str> = [
+        "builder list",
+        "builder iso for-desktops classic",
+        "builder iso for-servers classic"
+    ]
+    code(b, "bash", cmds)
+    btn(b, "/tools", "ghost", "Zobacz narzędzia", "See the tools")
+]
