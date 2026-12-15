@@ -1,0 +1,116 @@
+fun edition_head(out: Element, name: Str, tpl: Str, ten: Str) -> Element [
+    let w = sec(out, "")
+    let hd = h(w, "div", "", "")
+    h(hd, "div", "kicker", "LegendaryOS")
+    h(w, "h2", "", name)
+    let l = p0(w, "lead")
+    pl(l, tpl)
+    en(l, ten)
+    end w
+]
+
+fun desktops_section(out: Element) [
+    let w = edition_head(out, "For-Desktops", "Dla komputerów stacjonarnych i laptopów.", "For desktops and laptops.")
+    let g = h(w, "div", "grid two", "")
+    let a = card(g, "c1", "A", "Branch Classic", "Classic branch")
+    pill(a, "ok", "Główny", "Main")
+    let pa = p0(a, "")
+    pl(pa, "KDE Plasma 6 z pełną konfiguracją PxDE: pixelowy motyw, okna, kursory, Alt+Tab, ekran logowania.")
+    en(pa, "KDE Plasma 6 with the full PxDE configuration: pixel theme, windows, cursors, Alt+Tab, login screen.")
+    let b = card(g, "c2", "B", "Branch Blue Environment", "Blue Environment branch")
+    pill(b, "plan", "Planowany", "Planned")
+    let pb = p0(b, "")
+    pl(pb, "Alternatywne środowisko graficzne LegendaryOS na Waylandzie, ta sama baza i te same aktualizacje.")
+    en(pb, "An alternative LegendaryOS graphical environment on Wayland, same base and same updates.")
+    let n = note(w, "", "Wspólne", "Common")
+    pl(n, "Oba branche działają na tym samym atomowym systemie, więc różni je tylko warstwa środowiska.")
+    en(n, "Both branches run on the same atomic system, so only the desktop layer differs.")
+]
+
+fun servers_section(out: Element) [
+    let w = edition_head(out, "For-Servers", "Dla serwerów.", "For servers.")
+    w.parentElement.className = "sec alt"
+    let ul = h(w, "ul", "list", "")
+    bpl(ul, "Bez środowiska graficznego – mniej pakietów i mniejsza powierzchnia ataku.")
+    bpl(ul, "Atomowe aktualizacje i szybki powrót do poprzedniego obrazu.")
+    bpl(ul, "Ta sama baza co edycje desktopowe, więc narzędzia i konfiguracja są znajome.")
+    ben(ul, "No graphical environment – fewer packages and a smaller attack surface.")
+    ben(ul, "Atomic updates and a quick return to the previous image.")
+    ben(ul, "The same base as the desktop editions, so tools and configuration feel familiar.")
+]
+
+fun phones_section(out: Element) [
+    let w = edition_head(out, "For-Phones", "Dla telefonów z Androidem (ARM64).", "For Android phones (ARM64).")
+    let l = p0(w, "")
+    pl(l, "To nie jest plik .iso. Telefony ładują surowe obrazy partycji przez Fastboot, więc dostajesz jeden uniwersalny")
+    pl(l, "obraz partycji .img (GSI – Generic System Image) dla większości telefonów wydanych po 2018 roku.")
+    en(l, "This is not an .iso file. Phones load raw partition images over Fastboot, so you get one universal")
+    en(l, "partition image .img (GSI – Generic System Image) for most phones released after 2018.")
+    let g = h(w, "div", "grid two", "")
+    let a = card(g, "c4", "A", "Blue Environment", "Blue Environment")
+    pill(a, "plan", "Planowany", "Planned")
+    let b = card(g, "c3", "B", "Classic (KDE / PxDE)", "Classic (KDE / PxDE)")
+    pill(b, "plan", "Planowany", "Planned")
+
+    h(w, "h3", "", tr("Co zostaje, a co dostarczamy", "What stays, what we ship"))
+    let t = table(w, "Element|Skąd|Zawartość", "Part|Source|Contents")
+    rpl(t, "boot.img|Zostaje z telefonu|Jądro Linux dla konkretnego procesora i płyty")
+    rpl(t, "vendor.img|Zostaje z telefonu|Zamknięte biblioteki sprzętu: GPU, modem, ekran, czujniki")
+    rpl(t, "system.img|Obraz LegendaryOS|zenitd, system niezmienny, libhybris, Wayland i środowisko")
+    ren(t, "boot.img|Stays on the phone|Linux kernel built for the specific SoC and board")
+    ren(t, "vendor.img|Stays on the phone|Closed hardware libraries: GPU, modem, display, sensors")
+    ren(t, "system.img|LegendaryOS image|zenitd, immutable system, libhybris, Wayland and the desktop")
+
+    h(w, "h3", "", tr("Trzy warunki", "Three requirements"))
+    let ol = h(w, "ol", "steps", "")
+    let s1 = h(ol, "li", "", "")
+    tx(s1, "b", "", "ARM64 i zgodność z Treble", "ARM64 and Treble compatibility")
+    let t1 = child(s1, "span", "")
+    pl(t1, "Obraz jest budowany na aarch64 i zawiera warstwy zgodności Halium / libhybris, które dopasowują się")
+    pl(t1, "do różnych wersji sterowników z partycji /vendor (Android 10, 11, 12, 13, 14+).")
+    en(t1, "The image is built for aarch64 and includes Halium / libhybris compatibility layers that adapt")
+    en(t1, "to different driver versions on the /vendor partition (Android 10, 11, 12, 13, 14+).")
+    let s2 = h(ol, "li", "", "")
+    tx(s2, "b", "", "Partycje dynamiczne (super)", "Dynamic partitions (super)")
+    let t2 = child(s2, "span", "")
+    pl(t2, "Nowsze telefony mają jedną partycję super z partycjami logicznymi. Obraz wgrywa się w trybie fastbootd.")
+    en(t2, "Newer phones have one super partition with logical partitions. The image is flashed in fastbootd mode.")
+    let s3 = h(ol, "li", "", "")
+    tx(s3, "b", "", "Odblokowany bootloader", "Unlocked bootloader")
+    let t3 = child(s3, "span", "")
+    pl(t3, "Najpierw odblokuj bootloader i wyłącz weryfikację podpisów Google (vbmeta), inaczej telefon odrzuci system.")
+    en(t3, "First unlock the bootloader and disable Google's signature checks (vbmeta), or the phone will reject the system.")
+
+    h(w, "h3", "", tr("Wgrywanie", "Flashing"))
+    let cmds: List<Str> = [
+        "fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img",
+        "fastboot reboot fastboot",
+        "fastboot flash system legendaryos-arm64.img"
+    ]
+    code(w, "fastboot", cmds)
+
+    h(w, "h3", "", tr("Czego nie przeskoczymy jednym obrazem", "What one image cannot solve"))
+    let ul = h(w, "ul", "list", "")
+    bpl(ul, "Różne wersje jądra (od 4.14 / 4.19 po 5.10 / 6.1) – kompozytor nie może polegać na funkcjach tylko z najnowszego.")
+    bpl(ul, "Dziwactwa producentów: czytnik linii papilarnych pod ekranem, szybkie ładowanie, wiele obiektywów aparatu.")
+    bpl(ul, "Telefony z trwale zablokowanym bootloaderem (np. część modeli z USA) – tam nie wgrasz własnego obrazu.")
+    ben(ul, "Different kernel versions (from 4.14 / 4.19 up to 5.10 / 6.1) – the compositor cannot rely on newest-only features.")
+    ben(ul, "Vendor quirks: under-display fingerprint, fast charging, multi-lens cameras.")
+    ben(ul, "Phones with a permanently locked bootloader (e.g. some US models) – no custom image there.")
+    let n = note(w, "warn", "Ryzyko", "Risk")
+    pl(n, "Flashowanie kasuje dane i może uszkodzić urządzenie. Zrób kopię zapasową i czytaj instrukcję swojego modelu.")
+    en(n, "Flashing erases data and can brick a device. Back up first and read the guide for your model.")
+]
+
+fun page_editions() [
+    begin_page("Edycje", "Editions")
+    let out = route_outlet()
+    let top = sec(out, "")
+    title(top, "Wybór", "Choice", "Edycje LegendaryOS", "LegendaryOS editions")
+    let l = p0(top, "lead")
+    pl(l, "Trzy edycje na jednej atomowej bazie: dla komputerów, serwerów i telefonów.")
+    en(l, "Three editions on one atomic base: for computers, servers and phones.")
+    desktops_section(out)
+    servers_section(out)
+    phones_section(out)
+]
