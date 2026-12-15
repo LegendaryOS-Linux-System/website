@@ -1,1 +1,137 @@
+use <mode:website>
+use <site:lang=pl>
 
+include <style>
+include <util>
+include <home>
+include <editions>
+include <pxde>
+include <languages>
+include <tools>
+include <download>
+include <about>
+
+!!! Strona LegendaryOS - HackerScript (use <mode:website>).
+!!! Budowanie:  hackerc website cmd/main.hcs -o dist --minify      (patrz README.md)
+!!! Routing po #hash, wiec dziala na GitHub Pages i z file:// bez konfiguracji serwera.
+
+head {
+<meta name="description" content="LegendaryOS - atomowy Linux na Fedora Atomic i HackerOS z pixelowym środowiskiem PxDE.">
+<meta name="theme-color" content="#0b0720">
+<meta property="og:title" content="LegendaryOS">
+<meta property="og:description" content="Atomowy Linux w stylu pixel-art: PxDE, własny instalator, edycje Desktops, Servers i Phones.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+}
+
+fun switch_lang() [
+    let other = "en"
+    if lang == "en" [
+        other = "pl"
+    ]
+    storage_set("lang", other)
+    window.location.reload()
+]
+
+fun toggle_menu() [
+    dom_class_toggle(dom_query("nav.main"), "open")
+]
+
+fun page_404() [
+    begin_page("Nie znaleziono", "Not found")
+    let w = sec(route_outlet(), "")
+    title(w, "404", "404", "Nie ma takiej strony", "No such page")
+    btn(w, "/", "", "Wróć na start", "Back to start")
+]
+
+fun build_header(root: Element) [
+    let hd = h(root, "header", "top", "")
+    let wrap = h(hd, "div", "wrap", "")
+    let brand = h(wrap, "a", "brand", "")
+    dom_attr(brand, "href", "#/")
+    dom_attr(brand, "aria-label", "LegendaryOS")
+    let logo = h(brand, "img", "", "")
+    dom_attr(logo, "src", "favicon.png")
+    dom_attr(logo, "alt", "")
+    dom_attr(logo, "width", "40")
+    dom_attr(logo, "height", "40")
+    child(brand, "span", "LegendaryOS")
+    let mb = tx(wrap, "button", "menubtn", "Menu", "Menu")
+    dom_attr(mb, "type", "button")
+    dom_attr(mb, "aria-label", "Menu")
+    dom_on(mb, "click", toggle_menu)
+    let nav = h(wrap, "nav", "main", "")
+    dom_attr(nav, "aria-label", "Menu")
+    nav_child(nav, "/", tr("Start", "Home"))
+    nav_child(nav, "/editions", tr("Edycje", "Editions"))
+    nav_child(nav, "/pxde", "PxDE")
+    nav_child(nav, "/languages", tr("Języki", "Languages"))
+    nav_child(nav, "/tools", tr("Narzędzia", "Tools"))
+    nav_child(nav, "/download", tr("Pobierz", "Download"))
+    let lb = tx(nav, "button", "langbtn", "EN", "PL")
+    dom_attr(lb, "type", "button")
+    dom_attr(lb, "aria-label", tr("Switch to English", "Przełącz na polski"))
+    dom_on(lb, "click", switch_lang)
+]
+
+fun foot_link(col: Element, path: Str, pl: Str, en: Str) [
+    link(col, "#" + path, "", pl, en)
+]
+
+fun build_footer(root: Element) [
+    let ft = h(root, "footer", "foot", "")
+    let wrap = h(ft, "div", "wrap", "")
+    let cols = h(wrap, "div", "cols", "")
+    let a = h(cols, "div", "", "")
+    h(a, "h4", "", "LegendaryOS")
+    let d = p0(a, "")
+    pl(d, "Atomowy Linux w stylu pixel-art na Fedora Atomic i HackerOS.")
+    en(d, "Atomic Linux with a pixel-art soul on Fedora Atomic and HackerOS.")
+    let b = h(cols, "div", "", "")
+    tx(b, "h4", "", "Strony", "Pages")
+    foot_link(b, "/editions", "Edycje", "Editions")
+    foot_link(b, "/pxde", "PxDE", "PxDE")
+    foot_link(b, "/languages", "Języki", "Languages")
+    foot_link(b, "/tools", "Narzędzia", "Tools")
+    foot_link(b, "/download", "Pobierz", "Download")
+    foot_link(b, "/about", "O projekcie", "About")
+    let c = h(cols, "div", "", "")
+    tx(c, "h4", "", "Projekt", "Project")
+    ext(c, github, "", "GitHub")
+    ext(c, github + "/LegendaryOS", "", "LegendaryOS")
+    ext(c, github + "/PxDE", "", "PxDE")
+    let lg = tx(wrap, "p", "legal", "", "")
+    pl(lg, "© 2026 LegendaryOS Team. Strona napisana w HackerScript. Czcionki: SIL OFL.")
+    en(lg, "© 2026 LegendaryOS Team. Site written in HackerScript. Fonts: SIL OFL.")
+]
+
+fun main() [
+    let nl: Str = navigator.language
+    if not str_starts_with(nl, "pl") [
+        lang = "en"
+    ]
+    match storage_get("lang") [
+        Some(v) -> [
+            lang = v
+        ]
+        None -> [
+            let unused = 0
+        ]
+    ]
+    page_lang(lang)
+    dom_class(dom_query("body"), lang)
+    page_title("LegendaryOS")
+    let root = app_root()
+    build_header(root)
+    let outlet = h(root, "main", "", "")
+    dom_attr(outlet, "id", "route-outlet")
+    build_footer(root)
+    route("/", page_home)
+    route("/editions", page_editions)
+    route("/pxde", page_pxde)
+    route("/languages", page_languages)
+    route("/tools", page_tools)
+    route("/download", page_download)
+    route("/about", page_about)
+    route_not_found(page_404)
+]
