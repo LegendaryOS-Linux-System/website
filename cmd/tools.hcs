@@ -1,0 +1,47 @@
+fun tool_card(parent: Element, cls: Str, num: Str, name: Str, status_pl: Str, status_en: Str) -> Element [
+    let c = h(parent, "article", "px card " + cls, "")
+    h(c, "span", "num", num)
+    h(c, "h3", "", name)
+    pill(c, "warn", status_pl, status_en)
+    end c
+]
+
+fun page_tools() [
+    begin_page("Narzędzia", "Tools")
+    let out = route_outlet()
+    let w = sec(out, "")
+    title(w, "Ekosystem", "Ecosystem", "Narzędzia LegendaryOS", "LegendaryOS tools")
+    let l = p0(w, "lead")
+    pl(l, "Własne narzędzia do instalowania, budowania i zapisywania obrazów oraz skonfigurowany terminal.")
+    en(l, "Our own tools for installing, building and writing images, plus a configured terminal.")
+    let g = h(w, "div", "grid two", "")
+
+    let a = tool_card(g, "c1", "01", "LegendaryOS Installer", "Prototyp", "Prototype")
+    let pa = p0(a, "")
+    pl(pa, "Graficzny kreator w H#: edycja, branch, dysk, konto i instalacja przez bootc (to-disk).")
+    en(pa, "A graphical H# wizard: edition, branch, disk, account and installation via bootc (to-disk).")
+
+    let b = tool_card(g, "c2", "02", "LegendaryOS Builder", "Prototyp", "Prototype")
+    let pb = p0(b, "")
+    pl(pb, "Narzędzie wiersza poleceń do budowy obrazów ISO oraz uniwersalnego obrazu GSI dla telefonów.")
+    en(pb, "A command-line tool that builds ISO images and the universal GSI image for phones.")
+    let cb: List<Str> = [
+        "builder iso for-desktops classic",
+        "builder gsi blue-environment"
+    ]
+    code(b, "bash", cb)
+
+    let c = tool_card(g, "c3", "03", "LegendaryOS Media Writer", "Prototyp", "Prototype")
+    let pc = p0(c, "")
+    pl(pc, "Zapis ISO na pendrive oraz wgrywanie GSI na telefon przez fastboot w jednym oknie.")
+    en(pc, "Write an ISO to a USB stick and flash the GSI to a phone over fastboot in one window.")
+
+    let d = tool_card(g, "c4", "04", "LegendaryOS Terminal", "Gotowe", "Ready")
+    let pd = p0(d, "")
+    pl(pd, "Konfiguracja WezTerm w stylu PxDE: pasek statusu, leader CTRL+A, przełączana czcionka pixelowa.")
+    en(pd, "A PxDE-style WezTerm configuration: status bar, CTRL+A leader, switchable pixel font.")
+
+    let n = note(w, "", "Zasada", "Rule")
+    pl(n, "Wszystkie narzędzia używają jednej biblioteki GUI, więc wyglądają i zachowują się spójnie.")
+    en(n, "All tools share one GUI library, so they look and behave consistently.")
+]
