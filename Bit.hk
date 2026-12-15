@@ -1,1 +1,14 @@
+[package]
+-> name        => website
+-> version     => 0.1
+-> description => Strona LegendaryOS napisana w HackerScript (use <mode:website>)
+-> authors     => ["LegendaryOS Team"]
+-> license     => GPL-3.0
+-> lang        => HackerScript
+-> using       => 0.7
 
+[layout]
+-> cmd => cmd
+
+[default-build]
+-> profile => release
