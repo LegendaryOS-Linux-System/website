@@ -1,0 +1,181 @@
+let lang = "pl"
+let github = "https://github.com/LegendaryOS"
+
+fun tr(pl: Str, en: Str) -> Str [
+    if lang == "en" [
+        end en
+    ]
+    end pl
+]
+
+fun h(parent: Element, tag: Str, cls: Str, text: Str) -> Element [
+    let e = child(parent, tag, text)
+    if cls != "" [
+        dom_attr(e, "class", cls)
+    ]
+    end e
+]
+
+fun tx(parent: Element, tag: Str, cls: Str, pl: Str, en: Str) -> Element [
+    end h(parent, tag, cls, tr(pl, en))
+]
+
+fun link(parent: Element, href: Str, cls: Str, pl: Str, en: Str) -> Element [
+    let a = tx(parent, "a", cls, pl, en)
+    dom_attr(a, "href", href)
+    end a
+]
+
+fun ext(parent: Element, href: Str, cls: Str, text: Str) -> Element [
+    let a = h(parent, "a", cls, text)
+    dom_attr(a, "href", href)
+    dom_attr(a, "target", "_blank")
+    dom_attr(a, "rel", "noopener noreferrer")
+    end a
+]
+
+fun btn(parent: Element, path: Str, cls: Str, pl: Str, en: Str) -> Element [
+    end link(parent, "#" + path, "btn " + cls, pl, en)
+]
+
+fun pill(parent: Element, cls: Str, pl: Str, en: Str) -> Element [
+    end tx(parent, "span", "pill " + cls, pl, en)
+]
+
+!! sekcja: <section class="sec [alt]"><div class="wrap"> ... </div></section>; zwraca wrap
+fun sec(parent: Element, cls: Str) -> Element [
+    let s = h(parent, "section", "sec " + cls, "")
+    end h(s, "div", "wrap", "")
+]
+
+fun title(wrap: Element, kpl: Str, ken: Str, pl: Str, en: Str) [
+    tx(wrap, "div", "kicker", kpl, ken)
+    tx(wrap, "h2", "", pl, en)
+]
+
+!! Tekst wielojezyczny: pl()/en() dopisuja zdanie TYLKO w odpowiednim jezyku (kazde wywolanie to jedna krotka linia).
+fun add_text(e: Element, s: Str) [
+    let cur = e.textContent
+    let t = s
+    if cur != "" [
+        t = " " + s
+    ]
+    e.textContent = cur + t
+]
+
+fun pl(e: Element, s: Str) [
+    if lang == "pl" [
+        add_text(e, s)
+    ]
+]
+
+fun en(e: Element, s: Str) [
+    if lang == "en" [
+        add_text(e, s)
+    ]
+]
+
+fun p0(parent: Element, cls: Str) -> Element [
+    end h(parent, "p", cls, "")
+]
+
+!! karta: numer + tytul; opis dopisz przez p0(karta, "") + pl()/en()
+fun card(parent: Element, cls: Str, num: Str, tpl: Str, ten: Str) -> Element [
+    let c = h(parent, "article", "px card hot " + cls, "")
+    h(c, "span", "num", num)
+    tx(c, "h3", "", tpl, ten)
+    end c
+]
+
+!! notka: zwraca <span> na tekst (pl()/en())
+fun note(parent: Element, cls: Str, label_pl: Str, label_en: Str) -> Element [
+    let n = h(parent, "div", "note " + cls, "")
+    tx(n, "b", "", label_pl, label_en)
+    end child(n, "span", "")
+]
+
+fun bpl(ul: Element, s: Str) [
+    if lang == "pl" [
+        child(ul, "li", s)
+    ]
+]
+
+fun ben(ul: Element, s: Str) [
+    if lang == "en" [
+        child(ul, "li", s)
+    ]
+]
+
+fun add_line(c: Element, s: Str) [
+    c.textContent = c.textContent + s + "\n"
+]
+
+fun code(parent: Element, label: Str, lines: List<Str>) -> Element [
+    let pre = h(parent, "pre", "code", "")
+    dom_attr(pre, "data-lang", label)
+    let c = child(pre, "code", "")
+    let i = 0
+    while i < lines.len() [
+        add_line(c, lines[i])
+        i = i + 1
+    ]
+    end pre
+]
+
+!! tabela: naglowek (kolumny rozdzielone znakiem |) -> zwraca tbody
+fun table(parent: Element, heads_pl: Str, heads_en: Str) -> Element [
+    let wrap = h(parent, "div", "tablewrap", "")
+    let t = h(wrap, "table", "", "")
+    let thead = child(t, "thead", "")
+    let r = child(thead, "tr", "")
+    let heads = str_split(tr(heads_pl, heads_en), "|")
+    let i = 0
+    while i < heads.len() [
+        child(r, "th", heads[i])
+        i = i + 1
+    ]
+    end child(t, "tbody", "")
+]
+
+!! wiersz: komorki rozdzielone znakiem |   (rpl: tylko PL, ren: tylko EN)
+fun row_cells(tbody: Element, s: Str) [
+    let r = child(tbody, "tr", "")
+    let cells = str_split(s, "|")
+    let i = 0
+    while i < cells.len() [
+        child(r, "td", cells[i])
+        i = i + 1
+    ]
+]
+
+fun rpl(tbody: Element, s: Str) [
+    if lang == "pl" [
+        row_cells(tbody, s)
+    ]
+]
+
+fun ren(tbody: Element, s: Str) [
+    if lang == "en" [
+        row_cells(tbody, s)
+    ]
+]
+
+fun begin_page(pl: Str, en: Str) [
+    page_title(tr(pl, en) + " - LegendaryOS")
+    window.scrollTo(0, 0)
+]
+
+fun toast(text: Str) [
+    let t = h(app_root(), "div", "toast", text)
+    dom_attr(t, "role", "status")
+    set_timeout(rm_toast, 1600)
+]
+
+fun rm_toast() [
+    let all = dom_query_all(".toast")
+    let i = 0
+    while i < all.len() [
+        dom_remove(all[i])
+        i = i + 1
+    ]
+]
