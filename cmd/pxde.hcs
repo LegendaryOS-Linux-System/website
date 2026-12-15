@@ -1,0 +1,114 @@
+fun copy_hex(e: Event) [
+    let t = event_current(e)
+    let hex = dom_get_attr(t, "data-hex")
+    let v = hex.unwrap_or("")
+    if navigator.clipboard != null [
+        navigator.clipboard.writeText(v)
+    ]
+    toast(tr("Skopiowano ", "Copied ") + v)
+]
+
+fun swatch(parent: Element, name: Str, hex: Str) [
+    let b = h(parent, "button", "sw", "")
+    dom_attr(b, "data-hex", hex)
+    dom_attr(b, "type", "button")
+    dom_attr(b, "aria-label", name + " " + hex)
+    let i = h(b, "i", "", "")
+    dom_style(i, "background", hex)
+    h(b, "span", "", name)
+    h(b, "small", "", hex)
+    dom_on_event(b, "click", copy_hex)
+]
+
+fun shot(parent: Element, src: Str, alt: Str, pl_cap: Str, en_cap: Str) [
+    let f = h(parent, "figure", "shot", "")
+    let img = h(f, "img", "", "")
+    dom_attr(img, "src", src)
+    dom_attr(img, "alt", alt)
+    dom_attr(img, "loading", "lazy")
+    dom_attr(img, "width", "960")
+    dom_attr(img, "height", "540")
+    tx(f, "figcaption", "", pl_cap, en_cap)
+]
+
+fun pxde_intro(out: Element) [
+    let top = sec(out, "")
+    title(top, "Środowisko", "Desktop", "PxDE", "PxDE")
+    let l = p0(top, "lead")
+    pl(l, "Pixelowa konfiguracja KDE Plasma 6: schodkowe rogi, twarde cienie i jedna paleta wzięta z logo LegendaryOS.")
+    en(l, "A pixel-art KDE Plasma 6 setup: stepped corners, hard shadows and one palette taken from the LegendaryOS logo.")
+    let g = h(top, "div", "grid three", "")
+    shot(g, "img/preview.png", "PxDE: okno, dok i tapeta Nebula", "Okno, dok i motyw PxDE", "Window, dock and the PxDE theme")
+    shot(g, "img/nebula.png", "Tapeta Nebula Peaks", "Tapeta Nebula Peaks", "Nebula Peaks wallpaper")
+    shot(g, "img/skyline.png", "Tapeta Neon Skyline", "Tapeta Neon Skyline", "Neon Skyline wallpaper")
+]
+
+fun pxde_parts(out: Element) [
+    let w = sec(out, "alt")
+    title(w, "Zawartość", "Contents", "Co jest w pakiecie", "What is in the package")
+    let g = h(w, "div", "grid", "")
+    let a = p0(card(g, "c1", "01", "Motyw Plasmy", "Plasma theme"), "")
+    pl(a, "Panel, popupy, podpowiedzi, przyciski, pola tekstowe i pasek zadań, wszystko z wyciętymi rogami.")
+    en(a, "Panel, popups, tooltips, buttons, text fields and the task bar, all with notched corners.")
+    let b = p0(card(g, "c2", "02", "Dekoracje okien", "Window decorations"), "")
+    pl(b, "Motyw Aurorae z dziesięcioma przyciskami narysowanymi pikselami (zamknij, maksymalizuj, przypnij i inne).")
+    en(b, "An Aurorae theme with ten pixel-drawn buttons (close, maximize, pin and more).")
+    let c = p0(card(g, "c3", "03", "Przełącznik okien", "Window switcher"), "")
+    pl(c, "Alt+Tab jako siatka kafli z żywymi miniaturami i zaznaczeniem w cyanie.")
+    en(c, "Alt+Tab as a grid of tiles with live thumbnails and a cyan selection.")
+    let d = p0(card(g, "c4", "04", "Kursory", "Cursors"), "")
+    pl(d, "Pixelowe kursory Xcursor w czterech rozmiarach: strzałka, ręka, tekst, zmiana rozmiaru i inne.")
+    en(d, "Pixel Xcursor cursors in four sizes: arrow, hand, text, resize and more.")
+    let e = p0(card(g, "c5", "05", "Logowanie i start", "Login and boot"), "")
+    pl(e, "Motyw SDDM oraz ekran startowy z animowanym logo i paskiem z kwadratów.")
+    en(e, "An SDDM theme and a splash screen with an animated logo and a bar made of squares.")
+    let f = p0(card(g, "c6", "06", "Terminal i czcionki", "Terminal and fonts"), "")
+    pl(f, "Konfiguracja WezTerm oraz czcionki na licencji OFL: Pixelify Sans, Silkscreen, Press Start 2P.")
+    en(f, "A WezTerm configuration and OFL-licensed fonts: Pixelify Sans, Silkscreen, Press Start 2P.")
+]
+
+fun pxde_palette(out: Element) [
+    let w = sec(out, "")
+    title(w, "Kolory", "Colors", "Paleta PxDE", "The PxDE palette")
+    let p = p0(w, "")
+    pl(p, "Kliknij kolor, żeby skopiować jego kod.")
+    en(p, "Click a color to copy its code.")
+    let s = h(w, "div", "swatches", "")
+    swatch(s, "Space", "#0b0720")
+    swatch(s, "Surface", "#1a1040")
+    swatch(s, "Panel", "#241658")
+    swatch(s, "Violet", "#9b4dff")
+    swatch(s, "Magenta", "#d63cff")
+    swatch(s, "Blue", "#4a5cff")
+    swatch(s, "Cyan", "#4cc9ff")
+    swatch(s, "Text", "#ece4ff")
+    swatch(s, "Green", "#5dff9f")
+    swatch(s, "Yellow", "#ffd23f")
+    swatch(s, "Red", "#ff4f8b")
+]
+
+fun pxde_install(out: Element) [
+    let w = sec(out, "alt")
+    title(w, "Instalacja", "Installation", "Zainstaluj PxDE", "Install PxDE")
+    let p = p0(w, "")
+    pl(p, "Na dowolnym KDE Plasma 6 możesz zainstalować PxDE już teraz, w LegendaryOS będzie to domyślny wygląd.")
+    en(p, "You can install PxDE on any KDE Plasma 6 right now; on LegendaryOS it will be the default look.")
+    let cmds: List<Str> = [
+        "./install.sh                  # tylko Twój użytkownik, od razu stosuje motyw",
+        "sudo ./install.sh --system    # /usr/share + /etc, w tym ekran logowania SDDM",
+        "./uninstall.sh                # przywraca Breeze Dark"
+    ]
+    code(w, "bash", cmds)
+    let n = note(w, "warn", "Status", "Status")
+    pl(n, "Pliki QML (przełącznik okien, SDDM, splash) i układ panelu nie były jeszcze testowane na żywym Plasma 6.")
+    en(n, "The QML files (window switcher, SDDM, splash) and the panel layout have not yet been tested on a live Plasma 6.")
+]
+
+fun page_pxde() [
+    begin_page("PxDE", "PxDE")
+    let out = route_outlet()
+    pxde_intro(out)
+    pxde_parts(out)
+    pxde_palette(out)
+    pxde_install(out)
+]
