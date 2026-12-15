@@ -1,0 +1,130 @@
+fun lang_card(parent: Element, cls: Str, name: Str, role_pl: Str, role_en: Str) -> Element [
+    let c = h(parent, "article", "px card " + cls, "")
+    h(c, "span", "num", name)
+    tx(c, "h3", "", role_pl, role_en)
+    end c
+]
+
+fun lang_section(out: Element, alt: Str, name: Str, tpl: Str, ten: Str) -> Element [
+    let w = sec(out, alt)
+    h(w, "div", "kicker", tr(tpl, ten))
+    h(w, "h2", "", name)
+    end w
+]
+
+fun hs_section(out: Element) [
+    let w = lang_section(out, "", "HackerScript", "Strony internetowe", "Websites")
+    let p = p0(w, "lead")
+    pl(p, "HackerScript w trybie website kompiluje się do statycznej strony (index.html + app.js). Ta strona jest napisana właśnie w nim.")
+    en(p, "HackerScript in website mode compiles to a static page (index.html + app.js). This very site is written in it.")
+    let src: List<Str> = [
+        "use <mode:website>",
+        "",
+        "fun main() [",
+        "    page_title(\"LegendaryOS\")",
+        "    child(app_root(), \"h1\", \"Cześć z HackerScript!\")",
+        "]"
+    ]
+    code(w, "hackerscript", src)
+]
+
+fun lua_section(out: Element) [
+    let w = lang_section(out, "alt", "Lua", "Skrypty i automatyzacja", "Scripts and automation")
+    let p = p0(w, "lead")
+    pl(p, "Lua obsługuje automatyzację, skrypty instalacyjne i skrypty w systemie, na przykład konfigurację pierwszego startu.")
+    en(p, "Lua handles automation, install scripts and system scripts, for example the first-boot configuration.")
+    let src: List<Str> = [
+        "-- firstboot.lua (generuje instalator)",
+        "return {",
+        "  hostname = \"legendaryos\",",
+        "  user     = \"pixel\",",
+        "  edition  = \"For-Desktops\",",
+        "  branch   = \"Classic\",",
+        "}"
+    ]
+    code(w, "lua", src)
+]
+
+fun hsharp_section(out: Element) [
+    let w = lang_section(out, "", "H#", "Zaawansowane programy", "Advanced programs")
+    let p = p0(w, "lead")
+    pl(p, "H# służy do dużych, złożonych programów, takich jak instalator czy Builder. GUI wywołuje przez hlib.")
+    en(p, "H# is for large, complex programs such as the installer and the Builder. It calls the GUI through hlib.")
+    let src: List<Str> = [
+        "use \"hlib -> lgui\" from \"lgui\"",
+        "",
+        "fn main() is",
+        "    let ui: Ui = lgui::ui_new(\"Hello\", 420, 300)",
+        "    while lgui::ui_running(ui) is",
+        "        lgui::ui_begin(ui)",
+        "        lgui::ui_heading(ui, \"Hello from H#\")",
+        "        let n: int = lgui::ui_present(ui)",
+        "    end",
+        "end"
+    ]
+    code(w, "h#", src)
+]
+
+fun zsharp_section(out: Element) [
+    let w = lang_section(out, "alt", "Z#", "Mniej złożone programy", "Less complex programs")
+    let p = p0(w, "lead")
+    pl(p, "Z# ma składnię znaną z PHP i nadaje się do prostszych programów i narzędzi.")
+    en(p, "Z# has a PHP-like syntax and fits simpler programs and tools.")
+    let src: List<Str> = [
+        "import System;",
+        "",
+        "func main(): void {",
+        "    $name = \"Z#\";",
+        "    $numbers = [10, 20, 30];",
+        "    $sum = 0;",
+        "    foreach ($numbers as $n) { $sum += $n; }",
+        "    echo \"Hello from \" . $name . \" \" . $sum;",
+        "}",
+        "",
+        "main();"
+    ]
+    code(w, "z#", src)
+]
+
+fun gui_section(out: Element) [
+    let w = sec(out, "")
+    title(w, "Biblioteka GUI", "GUI library", "Jedno GUI dla wszystkich narzędzi", "One GUI for all the tools")
+    let p = p0(w, "lead")
+    pl(p, "Biblioteka gui jest napisana w całości w HackerScript: Wayland i X11, styl jak iced, wygląd jak Slint i CSS.")
+    en(p, "The gui library is written entirely in HackerScript: Wayland and X11, iced-style API, Slint and CSS look.")
+    let g = h(w, "div", "grid", "")
+    let a = p0(card(g, "c1", "01", "Motywy", "Themes"), "")
+    pl(a, "Gotowe motywy: dark, light, nord, dracula, tokyo i glass z rozmyciem tła.")
+    en(a, "Built-in themes: dark, light, nord, dracula, tokyo and glass with background blur.")
+    let b = p0(card(g, "c2", "02", "Styl jak CSS", "CSS-like styling"), "")
+    pl(b, "Klasy, selektory, :hover, gradienty, cienie i zaokrąglenia ustawiasz arkuszem CSS.")
+    en(b, "Classes, selectors, :hover, gradients, shadows and radii are set with a CSS sheet.")
+    let c = p0(card(g, "c3", "03", "Dla H# przez hlib", "For H# via hlib"), "")
+    pl(c, "Cienka warstwa lgui wystawia płaskie funkcje C-ABI, a H# importuje je jednym use.")
+    en(c, "A thin lgui layer exposes flat C-ABI functions and H# imports them with a single use.")
+]
+
+fun page_languages() [
+    begin_page("Języki", "Languages")
+    let out = route_outlet()
+    let top = sec(out, "")
+    title(top, "Stos programistyczny", "Programming stack", "Cztery języki, cztery zadania", "Four languages, four jobs")
+    let g = h(top, "div", "grid", "")
+    let a = p0(lang_card(g, "c1", "HackerScript", "Strony internetowe", "Websites"), "")
+    pl(a, "Strony i interfejsy w przeglądarce.")
+    en(a, "Websites and in-browser interfaces.")
+    let b = p0(lang_card(g, "c2", "Lua", "Skrypty", "Scripts"), "")
+    pl(b, "Automatyzacja, skrypty instalacyjne i systemowe.")
+    en(b, "Automation, install and system scripts.")
+    let c = p0(lang_card(g, "c3", "H#", "Złożone programy", "Complex programs"), "")
+    pl(c, "Zaawansowane, duże aplikacje.")
+    en(c, "Advanced, large applications.")
+    let d = p0(lang_card(g, "c4", "Z#", "Prostsze programy", "Simpler programs"), "")
+    pl(d, "Mniej złożone programy i narzędzia.")
+    en(d, "Less complex programs and tools.")
+    hs_section(out)
+    lua_section(out)
+    hsharp_section(out)
+    zsharp_section(out)
+    gui_section(out)
+]
