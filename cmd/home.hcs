@@ -28,7 +28,7 @@ fun hero_section(out: Element) [
     btn(cta, "/editions", "ghost", "Edycje", "Editions")
     btn(cta, "/pxde", "ghost", "PxDE", "PxDE")
     let logo = h(hw, "img", "logo", "")
-    dom_attr(logo, "src", "logo.png")
+    dom_attr(logo, "src", "images/logo.png")
     dom_attr(logo, "alt", "LegendaryOS - pixelowy feniks")
     dom_attr(logo, "width", "380")
     dom_attr(logo, "height", "380")
