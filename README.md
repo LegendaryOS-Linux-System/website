@@ -8,9 +8,9 @@ bez serwera i bez bundlera. Styl pixel-art w palecie PxDE, dwa języki (PL / EN)
 
 ## Budowanie
 ```bash
-# potrzebny hackerc (wydanie 0.7): https://github.com/HackerOS-Linux-System/HackerScript/releases
-bash build.sh                # -> dist/ (minify + prerendering, jeśli jest node + jsdom)
-SSR=0 bash build.sh          # bez prerenderingu
+# potrzebne: lua oraz hackerc (wydanie 0.7): https://github.com/HackerOS-Linux-System/HackerScript/releases
+lua build.lua                # -> dist/ (minify + prerendering, jeśli jest node + jsdom)
+SSR=0 lua build.lua          # bez prerenderingu
 python3 -m http.server -d dist
 node tests/smoke.js dist     # test dymny w jsdom: 8 tras x PL/EN (npm i jsdom)
 ```
@@ -23,7 +23,8 @@ Hosting: `.github/workflows/build.yml` buduje i wdraża na GitHub Pages (routing
 | `cmd/util.hcs` | `tr()`, `pl()` / `en()`, komponenty: `card`, `btn`, `note`, `code`, `table`, `sec`… |
 | `cmd/style.hcs` | cały CSS w blokach `style { }` |
 | `cmd/home.hcs`, `editions.hcs`, `pxde.hcs`, `languages.hcs`, `tools.hcs`, `download.hcs`, `about.hcs` | po jednej stronie |
-| `cmd/public/` | logo, obrazy, czcionki (kopiowane do korzenia wyniku) |
+| `images/` | logo i obrazy (`build.lua` kopiuje je do `dist/images/`) |
+| `cmd/fonts/` | czcionki (`build.lua` kopiuje je do `dist/fonts/`) |
 
 ## Jak edytować treść
 Tekst wielojęzyczny: jedno zdanie na wywołanie, osobno dla każdego języka.
@@ -46,4 +47,4 @@ Wydanie 0.7 (`hackerc` z GitHub Releases) **nie ma** `data_get`. Kod strony spe�
   kopiowanie kolorów (Clipboard API wymaga HTTPS), `--ssr` renderuje wersję angielską (język przeglądarki jsdom).
 
 ## Licencje
-Kod: GPL-3.0 (plik `LICENSE`). Czcionki Pixelify Sans, Silkscreen: SIL OFL (`cmd/public/fonts/OFL-*.txt`).
+Kod: GPL-3.0 (plik `LICENSE`). Czcionki Pixelify Sans, Silkscreen: SIL OFL (`cmd/fonts/OFL-*.txt`).
