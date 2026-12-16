@@ -21,7 +21,7 @@ head {
 <meta property="og:title" content="LegendaryOS">
 <meta property="og:description" content="Atomowy Linux w stylu pixel-art: PxDE, własny instalator, edycje Desktops, Servers i Phones.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="images/favicon.png">
 }
 
 fun switch_lang() [
@@ -51,7 +51,7 @@ fun build_header(root: Element) [
     dom_attr(brand, "href", "#/")
     dom_attr(brand, "aria-label", "LegendaryOS")
     let logo = h(brand, "img", "", "")
-    dom_attr(logo, "src", "favicon.png")
+    dom_attr(logo, "src", "images/favicon.png")
     dom_attr(logo, "alt", "")
     dom_attr(logo, "width", "40")
     dom_attr(logo, "height", "40")
