@@ -118,7 +118,7 @@ style {
 
 style {
     .hero { position: relative; overflow: hidden; padding: 84px 0 96px; background: var(--bg0); isolation: isolate; }
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("img/nebula.png") center / cover;
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("images/nebula.png") center / cover;
         image-rendering: pixelated; opacity: .55; }
     .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11,7,32,.2), var(--bg0) 96%); }
     .hero .wrap { display: grid; gap: 40px; grid-template-columns: 1.3fr .9fr; align-items: center; }
