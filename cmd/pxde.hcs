@@ -38,9 +38,9 @@ fun pxde_intro(out: Element) [
     pl(l, "Pixelowa konfiguracja KDE Plasma 6: schodkowe rogi, twarde cienie i jedna paleta wzięta z logo LegendaryOS.")
     en(l, "A pixel-art KDE Plasma 6 setup: stepped corners, hard shadows and one palette taken from the LegendaryOS logo.")
     let g = h(top, "div", "grid three", "")
-    shot(g, "img/preview.png", "PxDE: okno, dok i tapeta Nebula", "Okno, dok i motyw PxDE", "Window, dock and the PxDE theme")
-    shot(g, "img/nebula.png", "Tapeta Nebula Peaks", "Tapeta Nebula Peaks", "Nebula Peaks wallpaper")
-    shot(g, "img/skyline.png", "Tapeta Neon Skyline", "Tapeta Neon Skyline", "Neon Skyline wallpaper")
+    shot(g, "images/preview.png", "PxDE: okno, dok i tapeta Nebula", "Okno, dok i motyw PxDE", "Window, dock and the PxDE theme")
+    shot(g, "images/nebula.png", "Tapeta Nebula Peaks", "Tapeta Nebula Peaks", "Nebula Peaks wallpaper")
+    shot(g, "images/skyline.png", "Tapeta Neon Skyline", "Tapeta Neon Skyline", "Neon Skyline wallpaper")
 ]
 
 fun pxde_parts(out: Element) [
